@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adarsh Srinivasan Portfolio</title>
+<meta name="description" content="Adarsh Srinivasan: Integrated M.Sc. Data Science student at PSG Tech and SDE intern. Machine learning and full-stack projects you can try in the browser.">
+<meta property="og:title" content="Adarsh Srinivasan">
+<meta property="og:description" content="Data science and full-stack projects you can try in the browser.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2230e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232230e6'/%3E%3Ccircle cx='10' cy='11' r='3' fill='white'/%3E%3Ccircle cx='21' cy='9' r='3' fill='white'/%3E%3Ccircle cx='15' cy='21' r='3' fill='%23ff6a3d'/%3E%3Ccircle cx='24' cy='22' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site that behaves like the work, confident and playful
+   IDEA a live scatter plot: the visitor is handed the dataset and the tools
+   PICTURE the name built from ~2,000 data points that scatter, re-form and get clustered by k-means; each project gets its own generated plate
+   COLOUR cobalt #2230e6 fields, white points, tangerine #ff6a3d as the one sharp accent; paper white / ink below
+   TYPE Archivo expanded 800 for display, Inter for text, JetBrains Mono for the console
+   LAYOUT full-bleed cobalt field with the name as the picture, controls in its lower band; phone keeps the field at 78svh */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f14);--ink:light-dark(#111218,#eceef6);--mute:light-dark(#565a66,#a2a7b8);--rule:light-dark(#e2e4ea,#262938);--soft:light-dark(#f3f4f8,#161823);--card:light-dark(#ffffff,#151724);--cob:#2230e6;--cobd:light-dark(#2230e6,#1a24b8);--tan:#ff6a3d;--ok:light-dark(#0f7a4c,#45d18c);--amb:light-dark(#a66900,#f2b544)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Archivo,"Arial Black",sans-serif;font-stretch:118%;font-weight:800;line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5.2vw,64px)}
+h3{font-size:21px;font-stretch:105%;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(48px,8vw,110px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:30;color:#fff;transition:background .3s,color .3s}
+nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;min-height:62px}
+nav .me{font-family:Archivo,sans-serif;font-weight:800;font-stretch:118%;text-decoration:none;margin-right:auto;font-size:17px}
+nav .links{display:flex;gap:18px}
+nav .links a{text-decoration:none;opacity:.8;font-weight:500}
+nav .links a:hover{opacity:1}
+.pill{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.pill kbd{font:12px "JetBrains Mono",monospace;opacity:.7}
+.sw{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+.sw input{appearance:none;margin:0;width:38px;height:22px;border-radius:11px;border:1.5px solid currentColor;position:relative;cursor:pointer}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:currentColor;transition:left .2s}
+.sw input:checked{background:var(--tan);border-color:var(--tan)}
+.sw input:checked::after{left:18px;background:#fff}
+
+.hero{position:relative;background:var(--cob);color:#fff;height:max(560px,min(100svh,900px));overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.hero .low{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
+.hero .low .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;align-items:end;padding-bottom:clamp(22px,4vw,44px)}
+.hero .tag{font-size:clamp(19px,2vw,24px);line-height:1.35;max-width:24em;font-weight:500}
+.hero .tag b{font-weight:600;color:#fff}
+.hero .tools{pointer-events:auto;justify-self:end;text-align:right}
+.hero .tools .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hb{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #ffffffb0;background:#ffffff14;color:#fff;cursor:pointer;font-weight:600}
+.hb:hover{background:#ffffff2a}
+.hb.on{background:#fff;color:var(--cob);border-color:#fff}
+.hero .stat{font:13.5px/1.5 "JetBrains Mono",monospace;color:#dfe2ff;margin-top:10px;min-height:1.5em}
+
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+.intro .big{font-size:clamp(26px,3.3vw,40px);line-height:1.2;font-weight:500;letter-spacing:-.015em;text-wrap:pretty}
+.intro .big em{font-style:normal;color:var(--cob)}
+:root[data-theme=dark] .intro .big em{color:#8f98ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .intro .big em{color:#8f98ff}}
+.facts{display:grid;gap:0;border-top:2px solid var(--ink)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:600;text-align:right}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{min-height:48px;padding:0 20px;border-radius:24px;border:1.5px solid var(--ink);background:none;color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--tan);border-color:var(--tan);color:#fff}
+
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:28px}
+.head p{color:var(--mute);max-width:30em}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.sk{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500;font-size:15px}
+.sk:hover{border-color:var(--ink)}
+.sk[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.pc{display:flex;flex-direction:column;transition:opacity .3s}
+.pc.dim{opacity:.22}
+.art{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--cobd)}
+.art canvas{position:absolute;inset:0;width:100%;height:100%}
+.art .n{position:absolute;left:16px;top:12px;font:600 13px "JetBrains Mono",monospace;color:#fff;opacity:.85}
+.pc .tx{padding:16px 2px 0;display:grid;gap:8px}
+.pc .tags{font-size:13.5px;color:var(--mute)}
+.pc p{color:var(--mute);font-size:15.5px}
+.pc .acts{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;font-size:15px;margin-top:2px}
+.pc .acts a{text-decoration-thickness:1.5px;text-underline-offset:3px}
+.pc .acts button{background:none;border:0;padding:0;min-height:32px;color:var(--tan);font-weight:700;cursor:pointer}
+
+.lab{background:var(--soft)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{display:none;background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:clamp(20px,3vw,36px)}
+.panel.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px 48px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;margin-top:18px}
+.ctl label span{color:var(--cob);white-space:nowrap}
+:root[data-theme=dark] .ctl label span{color:#8f98ff}
+input[type=range]{width:100%;accent-color:var(--cob);height:30px}
+select{width:100%;min-height:46px;border:1px solid var(--rule);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:16px;margin-top:6px}
+.note{font-size:13.5px;color:var(--mute);margin-top:16px}
+.res{font-family:Archivo,sans-serif;font-weight:800;font-stretch:118%;font-size:clamp(56px,8vw,96px);line-height:.95;letter-spacing:-.03em}
+.verdict{display:inline-block;padding:6px 16px;border-radius:20px;font-weight:700;color:#fff;margin:12px 0 20px}
+.meter{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--ok) 0 20%,var(--amb) 20% 40%,var(--tan) 40%);position:relative;margin:6px 0 24px}
+.meter b{position:absolute;top:-7px;width:4px;height:26px;border-radius:2px;background:var(--ink);transition:left .3s}
+.shap{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:8px 10px;align-items:center;font-size:14.5px}
+.shap .tr{height:12px;position:relative;background:linear-gradient(var(--rule),var(--rule)) 50% 0/1px 100% no-repeat}
+.shap .tr i{position:absolute;top:0;height:12px;border-radius:3px;transition:all .3s}
+.shap .v{text-align:right;font-variant-numeric:tabular-nums}
+.score{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-radius:16px;background:var(--cob);color:#fff}
+.score span{font-weight:600}
+.score .res{font-size:clamp(48px,6vw,72px)}
+.probs{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:16px 0 8px;color:#fff;font-weight:700}
+.probs div{display:flex;align-items:center;justify-content:center;transition:flex-basis .4s;overflow:hidden;white-space:nowrap}
+.legend{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.seg button{min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--cob);color:#fff;border-color:var(--cob)}
+.seg button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.seg button.wrong{background:var(--tan);border-color:var(--tan);color:#fff}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12.5px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.q{margin-bottom:20px}.q p{font-weight:600}
+
+.about .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:2px solid var(--ink);padding-top:28px}
+.about p{color:var(--mute);margin-top:10px}
+
+.contact{background:var(--cob);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+.contact h2{font-size:clamp(44px,8vw,104px)}
+.rows{display:grid}
+.rows div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-top:1px solid #ffffff55}
+.rows div:last-child{border-bottom:1px solid #ffffff55}
+.rows small{display:block;color:#cfd3ff;font-size:13.5px}
+.rows b{font-weight:600;overflow-wrap:anywhere}
+.cb{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #fff;background:none;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.cb:hover{background:#fff;color:var(--cob)}
+footer{background:var(--cob);color:#cfd3ff;font-size:14px;padding:18px 0 26px;border-top:1px solid #ffffff33}
+
+.pal{position:fixed;inset:0;z-index:60;background:#0b0d2acc;display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px;backdrop-filter:blur(4px)}
+.pal.on{display:flex}
+.term{width:min(760px,100%);background:#0f1124;color:#dfe3ff;border-radius:18px;border:1px solid #2a2f5e;box-shadow:0 30px 80px #0008;font:14.5px/1.6 "JetBrains Mono",monospace;overflow:hidden}
+.term .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#161a3a;color:#9aa2ff;font-size:13px}
+.term .bar button{background:none;border:0;color:#9aa2ff;cursor:pointer;min-height:32px;font:inherit}
+.term .out{height:min(46vh,380px);overflow-y:auto;padding:14px 18px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .line{display:flex;gap:10px;align-items:center;padding:4px 18px 10px}
+.term .ps{color:#7f8bff;flex:none}
+.term input{flex:1;background:none;border:0;outline:none;color:#fff;font:16px "JetBrains Mono",monospace;min-height:34px}
+.term .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 16px}
+.chip{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #333a74;background:#161a3a;color:#cfd3ff;cursor:pointer;font:13px "JetBrains Mono",monospace}
+.k{color:#7f8bff}.y{color:#ffb38f}.g{color:#7fe0a8}.d{color:#7d83b0}
+
+.ideas{position:fixed;right:16px;bottom:16px;z-index:40}
+.ideas .pill{background:var(--tan);border-color:var(--tan);color:#fff;min-height:46px;padding:0 18px;box-shadow:0 8px 24px #0003}
+.drawer{position:fixed;right:16px;bottom:74px;z-index:41;width:min(390px,calc(100vw - 32px));max-height:72vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:18px;padding:20px;box-shadow:0 20px 50px #0004;display:none}
+.drawer.on{display:block}
+.drawer ol{margin:12px 0 0;padding-left:22px;display:grid;gap:10px}
+.drawer li a{font-weight:600}
+.drawer li span{color:var(--mute);font-size:14.5px}
+.drawer .t{color:var(--ok);font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;transition:transform .35s,visibility .35s;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px)}
+.job{border-top:4px solid var(--cob);padding-top:18px;display:grid;gap:8px}
+.job .when{font-weight:600;color:var(--mute);font-size:15px;white-space:nowrap}
+.job .co{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.job ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
+.job li{margin-bottom:4px}
+.job:nth-child(2){border-top-color:var(--tan)}
+.pc.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 32px;align-items:center}
+.pc.feat .tx{padding:0}
+.acts2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.acts2 div{border-top:1px solid var(--rule);padding-top:14px}
+.acts2 b{display:block;font-family:Archivo,sans-serif;font-stretch:110%;font-size:17px;margin-bottom:6px}
+.acts2 p{margin:0;font-size:15px}
+.edu{margin-top:10px;display:grid;gap:8px}
+.edu div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15.5px;color:var(--mute)}
+.edu div b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.acts2{grid-template-columns:repeat(2,minmax(0,1fr))}.pc.feat{grid-template-columns:minmax(0,1fr)}.pc.feat .tx{padding-top:4px}}
+@media(max-width:720px){.xp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.acts2{grid-template-columns:minmax(0,1fr)}}
+.replica{font-size:14px;color:var(--mute);margin:-12px 0 20px;padding-left:12px;border-left:3px solid var(--tan)}
+.note a{color:var(--ink);font-weight:600}
+body.rec .play{display:none!important}
+@media(max-width:900px){.intro .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.about .wrap{grid-template-columns:minmax(0,1fr)}.panel.on{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.hero .low .wrap{grid-template-columns:minmax(0,1fr)}.hero .tools{justify-self:start;text-align:left}.hero .tools .row{justify-content:flex-start}nav .links{display:none}.hero{height:max(600px,86svh)}}
+@media(max-width:420px){.shap{grid-template-columns:7.6em minmax(0,1fr) 3.2em}.pill kbd{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="me" href="#top">AS</a>
+  <div class="links"><a href="#experience">Experience</a><a href="#work">Work</a><a href="#lab" class="play">Lab</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <button class="pill play" id="palBtn">Console <kbd>/</kbd></button>
+  <label class="sw"><input type="checkbox" id="rec"> Recruiter mode</label>
+</div></nav>
+
+<header class="hero" id="top">
+  <h1 class="sr">Adarsh Srinivasan, Integrated M.Sc. Data Science student and software developer</h1>
+  <canvas id="cv" aria-label="The name Adarsh drawn from data points. Move the pointer through it."></canvas>
+  <div class="low"><div class="wrap">
+    <p class="tag"><b>Adarsh Srinivasan.</b> Data Science student at PSG Tech and SDE intern, building ML systems and the full-stack apps around them.</p>
+    <div class="tools">
+      <div class="row"><button class="hb" id="bScatter">Scatter the data</button><button class="hb" id="bKm">Run k-means</button></div>
+      <p class="stat" id="stat">Every dot is a data point. Drag through them.</p>
+    </div>
+  </div></div>
+</header>
+
+<section class="band intro"><div class="wrap">
+  <div>
+    <p class="big">I turn messy data into things people can <em>use and question</em>: a loan decision that explains itself, a face that is recognised again, a network alarm, an image from a sentence.</p>
+    <div class="ctas"><a class="btn pri" href="#work">See the work</a><a class="btn" href="/resume.pdf">Resume (PDF)</a></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Studying</dt><dd>Integrated M.Sc. Data Science</dd></div>
+    <div><dt>At</dt><dd>PSG Tech, Coimbatore</dd></div>
+    <div><dt>CGPA</dt><dd>7.20 / 10, graduating May 2028</dd></div>
+    <div><dt>Latest role</dt><dd>SDE Intern, SAVOmart</dd></div>
+    <div><dt>Projects</dt><dd>9 on GitHub</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="experience" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Experience</h2><p>Two internships so far: one building product features, one shipping websites for real clients.</p></div>
+  <div class="xp">
+    <article class="job">
+      <div class="co"><h3>SAVOmart</h3><span class="when">June – November 2026</span></div>
+      <p style="font-weight:600">SDE Intern · Software development · Coimbatore</p>
+      <ul><li>Developed and enhanced features for applications under active development at the organisation.</li></ul>
+    </article>
+    <article class="job">
+      <div class="co"><h3>AceCreativess</h3><span class="when">June 2025</span></div>
+      <p style="font-weight:600">Summer Intern · Web development · Coimbatore</p>
+      <ul><li>Built a responsive landing page for an online retail site and a clean, easy-to-use page for a charitable trust.</li><li>HTML5, CSS3 and JavaScript for interactivity and form validation.</li><li>Cross-browser, mobile-responsive and reliable across devices.</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><p>Each plate is drawn by code from the idea behind the project. Pick a skill to see where I used it.</p></div>
+  <div class="skills" id="skills"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band lab play" id="lab"><div class="wrap">
+  <div class="head"><h2>Run them yourself</h2><p>Small in-browser versions of four projects. Move an input and the result redraws.</p></div>
+  <p class="replica">These are close replicas built to run in your browser, not the original code. To explore the actual working project, use its repo on GitHub.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <div class="panel" id="p-credit" role="tabpanel">
+    <div class="ctl">
+      <h3>Credit Risk Assessment</h3>
+      <label for="cInc">Annual income <span id="cIncV"></span></label><input type="range" id="cInc" min="2" max="40" value="9">
+      <label for="cLoan">Loan amount <span id="cLoanV"></span></label><input type="range" id="cLoan" min="1" max="50" value="12">
+      <label for="cHist">Credit history <span id="cHistV"></span></label><input type="range" id="cHist" min="0" max="20" value="4">
+      <label for="cMiss">Missed payments, last year <span id="cMissV"></span></label><input type="range" id="cMiss" min="0" max="6" value="1">
+      <p class="note">A simplified score for this demo. The project itself uses a Random Forest on 28 engineered features with SHAP explanations. <a href="https://github.com/AdarshSrinivasan1310/credit-risk">Actual project on GitHub</a></p>
+    </div>
+    <div>
+      <p style="font-weight:600">Chance of default</p>
+      <div class="res" id="cP">0%</div>
+      <span class="verdict" id="cV">Approve</span>
+      <div class="meter"><b id="cM"></b></div>
+      <p style="font-weight:600;margin-bottom:12px">What pushed the risk up or down</p>
+      <div class="shap" id="cS"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-match" role="tabpanel">
+    <div class="ctl">
+      <h3>Football Match Prediction</h3>
+      <label for="mH">Home team</label><select id="mH"></select>
+      <label for="mA">Away team</label><select id="mA"></select>
+      <label for="mF">Home side's recent form <span id="mFV"></span></label><input type="range" id="mF" min="-5" max="5" value="0">
+      <p class="note">Team ratings here are sample values, not live data. The app itself uses regression on historical results, seasonal trends and player metrics. <a href="https://github.com/AdarshSrinivasan1310/Football_app">Actual project on GitHub</a></p>
+    </div>
+    <div>
+      <div class="score"><span id="mHN"></span><span class="res" id="mS">1–1</span><span id="mAN" style="text-align:right"></span></div>
+      <div class="probs" id="mP"></div>
+      <div class="legend"><span>Home win</span><span>Draw</span><span>Away win</span></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-stock" role="tabpanel">
+    <div class="ctl">
+      <h3>StoxPulse</h3>
+      <label>Series</label><div class="seg" id="sSer"></div>
+      <label>Overlays</label><div class="seg" id="sOv"></div>
+      <p style="margin-top:18px">10-day regression forecast: <b id="sFc"></b></p>
+      <p class="note">Simulated prices, not market data. The dashboard itself pulls quotes from yFinance. <a href="https://github.com/AdarshSrinivasan1310/Realtime-Stock-Analysis">Actual project on GitHub</a></p>
+    </div>
+    <div class="fig"><svg id="sSvg" role="img" aria-label="Simulated price chart with overlays"></svg></div>
+  </div>
+
+  <div class="panel" id="p-quiz" role="tabpanel">
+    <div class="ctl">
+      <h3>AI Quiz, about me</h3>
+      <p class="note" style="margin-top:8px">The real app writes its questions with an LLM. These three are about this page. <a href="https://github.com/AdarshSrinivasan1310/ai-quiz-app">Actual project on GitHub</a></p>
+      <div class="res" id="qS" style="margin-top:24px">0/3</div>
+      <button class="btn" id="qR" style="margin-top:16px">Start again</button>
+    </div>
+    <div id="qB"></div>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+  <div><h3>Education</h3>
+    <div class="edu">
+      <div><b>PSG College of Technology</b><span>Expected May 2028</span></div>
+      <div><span>Integrated M.Sc. Data Science</span><span>CGPA 7.20 / 10</span></div>
+      <div><b>GRD Public School</b><span>Coimbatore</span></div>
+      <div><span>Higher Secondary (CBSE), 2023</span><span>82.20%</span></div>
+      <div><span>Senior Secondary (CBSE), 2021</span><span>88.60%</span></div>
+    </div>
+  </div>
+  <div><h3>Toolkit</h3>
+    <div class="edu">
+      <div><b>Languages</b><span>Python, Java, C++, C, SQL</span></div>
+      <div><b>Data and ML</b><span>Pandas, NumPy, Matplotlib, Scikit-learn</span></div>
+      <div><b>Web</b><span>Flask, React, Node.js, Django, Next.js, Streamlit</span></div>
+      <div><b>Tools</b><span>VS Code, Docker, Git, Oracle</span></div>
+    </div>
+  </div>
+  <div><h3>Interests</h3><p>Web development, data visualisation and analytics, supervised learning and artificial intelligence.</p></div>
+  <div class="acts2" style="grid-column:1/-1">
+    <div><b>Deputy Coordinator</b><p>Data Quest, intercollegiate technical symposium, AMCS Department, PSG Tech.</p></div>
+    <div><b>Convener</b><p>Data Premiere League, a data science hackathon at PSG Tech.</p></div>
+    <div><b>Football and badminton</b><p>Semi-finalist, Sahodaya Coimbatore 11-a-side football. Four-time intra-school badminton champion.</p></div>
+    <div><b>Automotive photographer</b><p>I shoot and edit high-resolution car photography, for precision and for the look.</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build something.</h2>
+  <div class="rows">
+    <div><span><small>Email</small><b>adarsh131005@gmail.com</b></span><button class="cb" id="copy">Copy</button></div>
+    <div><span><small>GitHub</small><b>AdarshSrinivasan1310</b></span><a class="cb" href="https://github.com/AdarshSrinivasan1310">Open</a></div>
+    <div><span><small>LinkedIn</small><b>adarsh-srinivasan</b></span><a class="cb" href="https://www.linkedin.com/in/adarsh-srinivasan-b69a23295/">Open</a></div>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Adarsh Srinivasan</div></footer>
+
+<div class="pal" id="pal" role="dialog" aria-label="Console">
+  <div class="term">
+    <div class="bar"><span>adarsh@portfolio ~ console</span><button id="palX">esc ✕</button></div>
+    <div class="out" id="tOut" aria-live="polite"></div>
+    <div class="line"><span class="ps">~$</span><input id="tIn" autocomplete="off" spellcheck="false" aria-label="Command" placeholder="type help"></div>
+    <div class="chips" id="tChips"></div>
+  </div>
+</div>
+
+<div class="ideas"><button class="pill" id="ideasBtn" aria-expanded="false">Things to try <span id="ideasN">0/8</span></button></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Things to try">
+  <h3>Things to try on this page</h3>
+  <p class="note" style="margin-top:6px">A tick means you've found it.</p>
+  <ol id="ideaList"></ol>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rng=seed=>{let s=seed*9301+49297;return()=>(s=s*16807%2147483647)/2147483647};
+
+/* ===== ideas / achievements ===== */
+const IDEAS=[
+ ["hero","Living name","Your name is a dataset. Drag through it.","#top"],
+ ["kmeans","k-means on the hero","Press Run k-means and watch it converge.","#top"],
+ ["skill","Skill filter","Pick a skill, the matching work stays lit.","#work"],
+ ["credit","Credit scorer","Approve or decline, with reasons.","#lab","credit"],
+ ["match","Match predictor","Two teams, one forecast.","#lab","match"],
+ ["stock","StoxPulse chart","Overlays and a regression forecast.","#lab","stock"],
+ ["console","Console","Press / anywhere. Try sudo hire adarsh.","#top"],
+ ["rec","Recruiter mode","One switch for the five-second read.","#top"]
+];
+let got={};try{got=JSON.parse(localStorage.getItem("as-got")||"{}")}catch(e){}
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
+function renderIdeas(){
+  const n=Object.keys(got).length;$("ideasN").textContent=n+"/"+IDEAS.length;
+  $("ideaList").innerHTML=IDEAS.map(([k,n,d,h,tab])=>`<li><a href="${h}" data-tab="${tab||""}">${n}</a> ${got[k]?'<span class="t">✓</span>':""}<br><span>${d}</span></li>`).join("");
+}
+function unlock(k){if(got[k])return;got[k]=1;try{localStorage.setItem("as-got",JSON.stringify(got))}catch(e){}renderIdeas();const i=IDEAS.find(x=>x[0]===k);const n=Object.keys(got).length;toast((n===IDEAS.length?"All found: ":"Found: ")+i[1]+"  "+n+"/"+IDEAS.length)}
+const drawer=$("drawer");
+const setDrawer=on=>{drawer.classList.toggle("on",on);$("ideasBtn").setAttribute("aria-expanded",on)};
+$("ideasBtn").onclick=()=>setDrawer(!drawer.classList.contains("on"));
+$("ideaList").onclick=e=>{const a=e.target.closest("a");if(!a)return;if(a.dataset.tab)showTab(a.dataset.tab);setDrawer(false)};
+$("rec").onchange=e=>{document.body.classList.toggle("rec",e.target.checked);if(e.target.checked)unlock("rec")};
+
+/* nav turns solid past the hero */
+const nav=$("nav");const navIO=new IntersectionObserver(([en])=>nav.classList.toggle("solid",!en.isIntersecting),{rootMargin:"-62px 0px 0px 0px"});navIO.observe($("top"));
+
+/* ===== HERO: name as data points ===== */
+const cv=$("cv"),cx=cv.getContext("2d");
+let W=0,H=0,DPR=1,pts=[],mode="form",mouse={x:-999,y:-999},running=true,kmCols=null,cents=[],kmTimer=null;
+const BASE="#ffffff",PAL=["#ffffff","#ff6a3d","#9ef0d4","#ffe066","#b9c0ff","#ff9fc4"];
+function build(){
+  const r=cv.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);
+  cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  const o=document.createElement("canvas");o.width=Math.ceil(W);o.height=Math.ceil(H);const g=o.getContext("2d");
+  const narrow=W<720;const word="ADARSH";
+  g.font="900 100px Archivo, 'Arial Black', sans-serif";
+  const m=g.measureText(word).width||600;
+  const fs=Math.min(narrow?H*0.24:H*0.42,(W*0.9)/m*100);
+  g.font=`900 ${fs}px Archivo, 'Arial Black', sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillStyle="#000";
+  const cy=narrow?H*0.36:H*0.42;g.fillText(word,W/2,cy);
+  const step=Math.max(4,Math.round(Math.min(W,1400)/230));
+  const d=g.getImageData(0,0,o.width,o.height).data;const tg=[];
+  for(let y=0;y<o.height;y+=step)for(let x=0;x<o.width;x+=step)if(d[(y*o.width+x)*4+3]>128)tg.push([x,y]);
+  const R=rng(7);const old=pts;
+  pts=tg.map((t,i)=>{const p=old[i]||{x:R()*W,y:R()*H,vx:0,vy:0};return{x:p.x,y:p.y,vx:p.vx,vy:p.vy,tx:t[0],ty:t[1],sx:W*0.06+R()*W*0.88,sy:H*0.08+((R()+R()+R())/3)*H*0.62,c:null,s:step*0.5}});
+  kmCols=null;cents=[];
+  if(RM){pts.forEach(p=>{p.x=p.tx;p.y=p.ty});draw()}
+}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  for(const p of pts){cx.fillStyle=p.c||BASE;cx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}
+  for(const c of cents){cx.strokeStyle="#fff";cx.lineWidth=2.5;cx.beginPath();cx.moveTo(c.x-10,c.y-10);cx.lineTo(c.x+10,c.y+10);cx.moveTo(c.x+10,c.y-10);cx.lineTo(c.x-10,c.y+10);cx.stroke();cx.strokeStyle=c.col;cx.lineWidth=1;cx.beginPath();cx.arc(c.x,c.y,16,0,7);cx.stroke()}
+}
+function tick(){
+  if(running&&!RM){
+    for(const p of pts){
+      const tx=mode==="form"?p.tx:p.sx,ty=mode==="form"?p.ty:p.sy;
+      let ax=(tx-p.x)*0.045,ay=(ty-p.y)*0.045;
+      const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
+      if(d2<9000){const f=(9000-d2)/9000*3.2;const d=Math.sqrt(d2)||1;ax+=dx/d*f;ay+=dy/d*f}
+      p.vx=(p.vx+ax)*0.84;p.vy=(p.vy+ay)*0.84;p.x+=p.vx;p.y+=p.vy;
+    }
+    draw();
+  }
+  requestAnimationFrame(tick);
+}
+let moved=0;
+function pm(e){const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;if(++moved>40)unlock("hero")}
+cv.addEventListener("pointermove",pm);cv.addEventListener("pointerdown",pm);
+cv.addEventListener("pointerleave",()=>{mouse.x=mouse.y=-999});
+const heroIO=new IntersectionObserver(([en])=>running=en.isIntersecting);heroIO.observe(cv);
+$("bScatter").onclick=()=>{mode=mode==="form"?"scatter":"form";$("bScatter").textContent=mode==="form"?"Scatter the data":"Re-form the name";$("bScatter").classList.toggle("on",mode!=="form");$("stat").textContent=mode==="form"?"Points returning to their targets.":pts.length+" points scattered. Now try k-means.";if(RM){pts.forEach(p=>{p.x=mode==="form"?p.tx:p.sx;p.y=mode==="form"?p.ty:p.sy});draw()}unlock("hero")};
+$("bKm").onclick=()=>{
+  clearInterval(kmTimer);const k=W<720?4:6,R=rng(Date.now()%9973);
+  let C=[...Array(k)].map(()=>{const p=pts[Math.floor(R()*pts.length)];return{x:p.x,y:p.y,col:PAL[0]}});
+  let it=0;
+  const step=()=>{
+    const sums=C.map(()=>[0,0,0]);let inertia=0;
+    for(const p of pts){let b=0,bd=1e12;C.forEach((c,i)=>{const d=(p.x-c.x)**2+(p.y-c.y)**2;if(d<bd){bd=d;b=i}});p.c=PAL[b];sums[b][0]+=p.x;sums[b][1]+=p.y;sums[b][2]++;inertia+=bd}
+    let shift=0;C=C.map((c,i)=>{const n=sums[i][2]||1;const nx=sums[i][2]?sums[i][0]/n:c.x,ny=sums[i][2]?sums[i][1]/n:c.y;shift+=Math.hypot(nx-c.x,ny-c.y);return{x:nx,y:ny,col:PAL[i]}});
+    cents=C;it++;
+    $("stat").textContent=`k=${k} · iteration ${it} · inertia ${(inertia/1e6).toFixed(2)}M`+(shift<1?" · converged":"");
+    if(RM)draw();
+    if(shift<1||it>=15){clearInterval(kmTimer);unlock("kmeans")}
+  };
+  step();kmTimer=setInterval(step,RM?50:420);
+};
+let rT;const heroRO=new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(build,120)});heroRO.observe(cv);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(build);
+build();requestAnimationFrame(tick);
+
+/* ===== PROJECTS with generated plates ===== */
+const P=[
+ {n:"PixelForge",d:"Full-stack AI image generator: type a prompt, get a picture through the ClipDrop API. React and Node.js/Express, JWT auth with bcrypt, and a MongoDB credit ledger that reconciles balances in real time, animated with Framer Motion.",t:["React","Node.js","MongoDB","Generative AI"],g:"PixelForge",art:"pixel",feat:1},
+ {n:"Credit Risk Assessment",d:"End-to-end credit scoring with a Random Forest (~94% accuracy), 28 engineered financial features, SHAP explanations, real-time loan decisions and NPA analytics.",t:["Python","Scikit-learn","Pandas","SHAP"],g:"credit-risk",demo:"credit",art:"tree"},
+ {n:"StoxPulse",d:"Real-time stock dashboard on yFinance with linear-regression forecasts and Plotly charts carrying SMA and EMA overlays.",t:["Python","Streamlit","Plotly","Regression"],g:"Realtime-Stock-Analysis",demo:"stock",art:"candles"},
+ {n:"SentinelFlow",d:"Malicious network traffic detection: flow aggregation, statistical and time-window features, scaling, PCA and SMOTE. Random Forest, XGBoost and SVM compared on precision, recall, F1 and cross-validation.",t:["Python","Scikit-learn","XGBoost"],g:"SentinelFlow",art:"net"},
+ {n:"VisionCart",d:"Hybrid fashion recommender joining ResNet50 visual embeddings with collaborative signals, searched fast with FAISS.",t:["Python","Deep learning","FAISS"],g:"VisionCart",art:"tiles"},
+ {n:"Football Match Prediction",d:"Streamlit app forecasting match outcomes from historical data, seasonal trends and player metrics with regression.",t:["Python","Streamlit","Regression"],g:"Football_app",demo:"match",art:"pitch"},
+ {n:"SpectrumSqueeze",d:"Image compression with a pretrained CNN wavelet-like transform (iWave): learned transform, quantisation, encoding and reconstruction, measured by PSNR and compression ratio on benchmark images.",t:["Python","Deep learning"],g:"SpectrumSqueeze",art:"quad"},
+ {n:"VisionIdentity",d:"Real-time face tracking in Flask: YOLOv8 finds faces, InsightFace ArcFace turns them into 512-d embeddings matched by cosine similarity to re-identify visitors, with SQLAlchemy storage and ONNX-quantised age and gender estimates.",t:["Python","Flask","Computer vision","Deep learning"],g:"VisionIdentity",art:"face"},
+ {n:"AI Quiz Application",d:"Production-ready quiz app that writes its questions with an LLM. Next.js and TypeScript.",t:["Next.js","TypeScript","LLMs"],g:"ai-quiz-app",demo:"quiz",art:"cards"}
+];
+const W2="#ffffff",T2="#ff6a3d",F2="#ffffff55";
+const ART={
+ tree(g,w,h,R){const lv=5;const rec=(x,y,dx,d)=>{if(d===lv){g.fillStyle=R()<0.3?T2:W2;g.beginPath();g.arc(x,y,Math.max(4,w/90),0,7);g.fill();return}const ny=y+(h*0.72)/lv;[-1,1].forEach(s=>{const nx=x+s*dx;g.strokeStyle=F2;g.lineWidth=1.5;g.beginPath();g.moveTo(x,y);g.lineTo(nx,ny);g.stroke();rec(nx,ny,dx/2,d+1)});g.fillStyle=W2;g.fillRect(x-3,y-3,6,6)};rec(w/2,h*0.14,w*0.22,0)},
+ candles(g,w,h,R){let v=0.55;const n=34,bw=w/(n+4);for(let i=0;i<n;i++){const o=v;v=Math.min(0.85,Math.max(0.2,v+(R()-0.46)*0.09));const hi=Math.min(o,v)-R()*0.05,lo=Math.max(o,v)+R()*0.05;const x=bw*(i+2);g.strokeStyle=F2;g.beginPath();g.moveTo(x,hi*h);g.lineTo(x,lo*h);g.stroke();g.fillStyle=v<o?W2:T2;g.fillRect(x-bw*0.32,Math.min(o,v)*h,bw*0.64,Math.max(2,Math.abs(v-o)*h))}},
+ net(g,w,h,R){const N=26,ns=[...Array(N)].map(()=>[w*0.08+R()*w*0.84,h*0.12+R()*h*0.76,R()<0.18]);ns.forEach((a,i)=>ns.slice(i+1).forEach(b=>{const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<w*0.2){g.strokeStyle=a[2]||b[2]?T2:F2;g.lineWidth=a[2]||b[2]?1.6:1;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}}));ns.forEach(a=>{g.fillStyle=a[2]?T2:W2;g.beginPath();g.arc(a[0],a[1],a[2]?7:4.5,0,7);g.fill()})},
+ tiles(g,w,h,R){const c=10,r=6,s=Math.min(w/(c+1),h/(r+1)),ox=(w-s*c)/2,oy=(h-s*r)/2;const hit=new Set([...Array(5)].map(()=>Math.floor(R()*c*r)));for(let i=0;i<c*r;i++){const x=ox+(i%c)*s,y=oy+Math.floor(i/c)*s;g.fillStyle=hit.has(i)?T2:`rgba(255,255,255,${0.12+R()*0.5})`;g.fillRect(x+3,y+3,s-6,s-6)}},
+ pitch(g,w,h,R){const m=w*0.07,t=h*0.12;g.strokeStyle=F2;g.lineWidth=1.5;g.strokeRect(m,t,w-2*m,h-2*t);g.beginPath();g.moveTo(w/2,t);g.lineTo(w/2,h-t);g.stroke();g.beginPath();g.arc(w/2,h/2,h*0.14,0,7);g.stroke();const ps=[...Array(11)].map((_,i)=>[m+(w-2*m)*(0.1+0.8*((i%4)/3)*0.9+R()*0.05),t+(h-2*t)*(0.12+R()*0.76)]);g.strokeStyle=W2;g.lineWidth=1.2;for(let i=0;i<ps.length;i++){const j=(i*3+1)%ps.length;g.beginPath();g.moveTo(...ps[i]);g.lineTo(...ps[j]);g.stroke()}ps.forEach((p,i)=>{g.fillStyle=i===4?T2:W2;g.beginPath();g.arc(p[0],p[1],6,0,7);g.fill()})},
+ quad(g,w,h,R){const rec=(x,y,s,d)=>{if(d>0&&(d>=5||R()<0.32+d*0.08)){g.fillStyle=R()<0.12?T2:`rgba(255,255,255,${0.15+R()*0.6})`;g.fillRect(x+1.5,y+1.5,s-3,s-3);return}const q=s/2;rec(x,y,q,d+1);rec(x+q,y,q,d+1);rec(x,y+q,q,d+1);rec(x+q,y+q,q,d+1)};const s=Math.min(h*0.82,w*0.42);rec(w/2-s-6,(h-s)/2,s,0);rec(w/2+6,(h-s)/2,s,0)},
+ face(g,w,h,R){const cx=w/2,cy=h/2,rx=h*0.3,ry=h*0.4;const ps=[];for(let i=0;i<34;i++){const a=i/34*Math.PI*2;ps.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry])}const lm=[[-.4,-.15],[-.25,-.15],[.25,-.15],[.4,-.15],[0,.1],[-.12,.18],[.12,.18],[-.3,.42],[0,.48],[.3,.42],[-.33,-.32],[.33,-.32]].map(([a,b])=>[cx+a*rx*1.6,cy+b*ry*1.4]);const all=ps.concat(lm);g.strokeStyle=F2;g.lineWidth=1;all.forEach((a,i)=>{const near=all.map((b,j)=>[Math.hypot(a[0]-b[0],a[1]-b[1]),j]).sort((x,y)=>x[0]-y[0]).slice(1,4);near.forEach(([,j])=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(all[j][0],all[j][1]);g.stroke()})});all.forEach((p,i)=>{g.fillStyle=i>=34&&i<38?T2:W2;g.beginPath();g.arc(p[0],p[1],i>=34?4.5:3,0,7);g.fill()});g.strokeStyle=T2;g.lineWidth=2;const b=h*0.1;[[cx-rx*1.5,cy-ry*1.15,1,1],[cx+rx*1.5,cy-ry*1.15,-1,1],[cx-rx*1.5,cy+ry*1.15,1,-1],[cx+rx*1.5,cy+ry*1.15,-1,-1]].forEach(([x,y,sx,sy])=>{g.beginPath();g.moveTo(x,y+b*sy);g.lineTo(x,y);g.lineTo(x+b*sx,y);g.stroke()})},
+ pixel(g,w,h,R){const bh=Math.max(34,h*0.13),bx=w*0.08,by=h*0.12,bw=w*0.84;g.fillStyle="rgba(255,255,255,.16)";g.beginPath();g.roundRect?g.roundRect(bx,by,bw,bh,bh/2):g.rect(bx,by,bw,bh);g.fill();g.fillStyle=W2;g.font=`500 ${Math.min(18,bh*0.42)}px "JetBrains Mono", monospace`;g.textBaseline="middle";g.fillText("› a red car at dusk, film photo",bx+bh*0.5,by+bh/2);g.fillStyle=T2;g.beginPath();g.arc(bx+bw-bh/2,by+bh/2,bh*0.32,0,7);g.fill();const top=by+bh+h*0.07,ah=h-top-h*0.08,cols=Math.round(w/(w<500?14:18)),s=bw/cols,rows=Math.floor(ah/s);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const f=x/cols,sky=y/rows<0.55,done=R()<1.15-f;if(!done){if(R()<0.25){g.fillStyle="rgba(255,255,255,.1)";g.fillRect(bx+x*s+1,top+y*s+1,s-2,s-2)}continue}const car=y/rows>0.55&&y/rows<0.85&&f>0.2&&f<0.7&&!(y/rows>0.78&&(Math.abs(f-0.3)<0.05||Math.abs(f-0.6)<0.05));g.fillStyle=car?T2:sky?`rgba(255,${190+R()*50|0},${150+R()*60|0},${0.35+y/rows*0.6})`:`rgba(255,255,255,${0.12+R()*0.2})`;g.fillRect(bx+x*s+1,top+y*s+1,s-2,s-2)}},
+ cards(g,w,h,R){const cw=w*0.3,ch=h*0.56;[-14,-5,5].forEach((a,i)=>{g.save();g.translate(w/2+(i-1)*w*0.09,h/2+i*4);g.rotate(a*Math.PI/180);g.fillStyle=i===2?W2:`rgba(255,255,255,${0.18+i*0.15})`;g.beginPath();g.roundRect?g.roundRect(-cw/2,-ch/2,cw,ch,14):g.rect(-cw/2,-ch/2,cw,ch);g.fill();if(i===2){g.fillStyle=T2;g.font=`900 ${ch*0.55}px Archivo, sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText("?",0,ch*0.04)}g.restore()})}
+};
+function paint(c){const r=c.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);ART[c.dataset.a](g,r.width,r.height,rng(+c.dataset.i+3))}
+const artRO=new ResizeObserver(es=>es.forEach(e=>paint(e.target)));
+const SK=[...new Set(P.flatMap(p=>p.t))];let skOn=null;
+$("skills").innerHTML=`<button class="sk" data-s="" aria-pressed="true">All</button>`+SK.map(s=>`<button class="sk" data-s="${s}" aria-pressed="false">${s}</button>`).join("");
+$("grid").innerHTML=P.map((p,i)=>`<article class="pc${p.feat?" feat":""}" data-t="${p.t.join("|")}"><div class="art"><canvas data-a="${p.art}" data-i="${i}" aria-hidden="true"></canvas><span class="n">${String(i+1).padStart(2,"0")}</span></div><div class="tx"><h3>${p.n}</h3><div class="tags">${p.t.join(" · ")}</div><p>${p.d}</p><div class="acts"><a href="https://github.com/AdarshSrinivasan1310/${p.g}">GitHub</a>${p.demo?`<button class="play" data-d="${p.demo}">Run it live →</button>`:""}</div></div></article>`).join("");
+document.querySelectorAll(".art canvas").forEach(c=>artRO.observe(c));
+$("skills").onclick=e=>{const b=e.target.closest(".sk");if(!b)return;skOn=b.dataset.s||null;[...$("skills").children].forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".pc").forEach(c=>c.classList.toggle("dim",!!skOn&&!c.dataset.t.split("|").includes(skOn)));if(skOn)unlock("skill")};
+$("grid").onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;showTab(b.dataset.d);$("lab").scrollIntoView()};
+
+/* ===== LAB ===== */
+const TABS=[["credit","Credit risk"],["match","Match predictor"],["stock","StoxPulse"],["quiz","Quiz"]];
+$("tabs").innerHTML=TABS.map(([k,n])=>`<button class="tab" role="tab" id="t-${k}" data-k="${k}">${n}</button>`).join("");
+function showTab(k){TABS.forEach(([x])=>{$("t-"+x).setAttribute("aria-selected",x===k);$("p-"+x).classList.toggle("on",x===k)});if(k==="stock")drawStock()}
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)showTab(b.dataset.k)};
+$("tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=TABS.findIndex(([k])=>$("t-"+k).getAttribute("aria-selected")==="true");const n=(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length;showTab(TABS[n][0]);$("t-"+TABS[n][0]).focus()});
+
+function credit(u){
+  const inc=+$("cInc").value,loan=+$("cLoan").value,hist=+$("cHist").value,miss=+$("cMiss").value;
+  $("cIncV").textContent="₹"+inc+" lakh/yr";$("cLoanV").textContent="₹"+loan+" lakh";$("cHistV").textContent=hist+(hist===1?" year":" years");$("cMissV").textContent=miss;
+  const f=[["Loan vs income",1.6*(loan/inc-1)],["Credit history",-0.14*(hist-5)],["Missed payments",0.6*(miss-0.5)],["Income level",-0.04*(inc-10)]];
+  const p=1/(1+Math.exp(-(-1.5+f.reduce((s,x)=>s+x[1],0))));
+  $("cP").textContent=Math.round(p*100)+"%";
+  const v=p<0.2?["Approve","var(--ok)"]:p<0.4?["Manual review","var(--amb)"]:["Decline","var(--tan)"];
+  $("cV").textContent=v[0];$("cV").style.background=v[1];$("cM").style.left=`calc(${(p*100).toFixed(1)}% - 2px)`;
+  const mx=Math.max(1.5,...f.map(x=>Math.abs(x[1])));
+  $("cS").innerHTML=f.map(([n,c])=>{const w=Math.abs(c)/mx*50;return `<span>${n}</span><div class="tr"><i style="left:${c<0?50-w:50}%;width:${w}%;background:${c<0?"var(--ok)":"var(--tan)"}"></i></div><span class="v">${c>0?"+":""}${c.toFixed(2)}</span>`}).join("");
+  if(u)unlock("credit");
+}
+["cInc","cLoan","cHist","cMiss"].forEach(id=>$(id).addEventListener("input",()=>credit(1)));
+
+const TEAMS=[["Arsenal",86],["Aston Villa",79],["Brighton",76],["Chelsea",80],["Liverpool",87],["Man City",88],["Newcastle",80],["Tottenham",78]];
+$("mH").innerHTML=$("mA").innerHTML=TEAMS.map(([n],i)=>`<option value="${i}">${n}</option>`).join("");$("mH").value=4;$("mA").value=0;
+function match(u){
+  const h=TEAMS[+$("mH").value],a=TEAMS[+$("mA").value],fm=+$("mF").value;$("mFV").textContent=(fm>0?"+":"")+fm;
+  const diff=h[1]+3+fm*1.2-a[1],draw=0.27*Math.exp(-((diff/18)**2)),sig=1/(1+Math.exp(-diff/6)),ph=(1-draw)*sig,pa=(1-draw)*(1-sig);
+  let gh=Math.round(1.35*Math.exp(diff/40)),ga=Math.round(1.15*Math.exp(-diff/40));
+  if(ph>pa&&ph>draw&&gh<=ga)gh=ga+1;if(pa>ph&&pa>draw&&ga<=gh)ga=gh+1;if(draw>=ph&&draw>=pa)ga=gh;
+  $("mHN").textContent=h[0];$("mAN").textContent=a[0];$("mS").textContent=gh+"–"+ga;
+  $("mP").innerHTML=[[ph,"var(--cob)"],[draw,"#7b7f8f"],[pa,"var(--tan)"]].map(([v,c])=>`<div style="flex-basis:${(v*100).toFixed(1)}%;background:${c}">${v>0.09?Math.round(v*100)+"%":""}</div>`).join("");
+  if(u)unlock("match");
+}
+["mH","mA","mF"].forEach(id=>$(id).addEventListener("input",()=>match(1)));
+
+const SER=[["Steady",7,0.0012,0.012],["Volatile",21,0.0004,0.03],["Falling",33,-0.0015,0.016]];let sCur=0;const ov={SMA:true,EMA:false,Forecast:true};
+$("sSer").innerHTML=SER.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${s[0]}</button>`).join("");
+$("sOv").innerHTML=Object.keys(ov).map(k=>`<button data-k="${k}" aria-pressed="${ov[k]}">${k==="SMA"?"SMA 20":k==="EMA"?"EMA 12":"Forecast"}</button>`).join("");
+$("sSer").onclick=e=>{const b=e.target.closest("button");if(!b)return;sCur=+b.dataset.i;[...$("sSer").children].forEach(x=>x.setAttribute("aria-pressed",x===b));drawStock();unlock("stock")};
+$("sOv").onclick=e=>{const b=e.target.closest("button");if(!b)return;ov[b.dataset.k]=!ov[b.dataset.k];b.setAttribute("aria-pressed",ov[b.dataset.k]);drawStock();unlock("stock")};
+const sSvg=$("sSvg");
+function drawStock(){
+  const W=sSvg.clientWidth,H=sSvg.clientHeight;if(!W||!H)return;
+  const R=rng(SER[sCur][1]);let v=100;const d=[];for(let i=0;i<120;i++){v*=1+SER[sCur][2]+SER[sCur][3]*(R()+R()+R()-1.5)*2;d.push(v)}
+  const sma=d.map((_,i)=>i<19?null:d.slice(i-19,i+1).reduce((a,b)=>a+b,0)/20);const k=2/13;let e=d[0];const ema=d.map(x=>e=x*k+e*(1-k));
+  const n=30,ys=d.slice(-n),mx=(n-1)/2,my=ys.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0;ys.forEach((y,i)=>{sxy+=(i-mx)*(y-my);sxx+=(i-mx)**2});const sl=sxy/sxx;
+  const fc=[...Array(11).keys()].map(j=>my+sl*(n-1+j-mx));
+  $("sFc").textContent=(fc[10]>=d[119]?"up ":"down ")+Math.abs((fc[10]/d[119]-1)*100).toFixed(1)+"%";
+  const all=d.concat(ov.Forecast?fc:[]),lo=Math.min(...all)*0.98,hi=Math.max(...all)*1.02;
+  const L=6,Rm=W<520?40:52,T=12,B=26,N=ov.Forecast?130:119;const X=i=>L+i/N*(W-L-Rm),Y=y=>T+(1-(y-lo)/(hi-lo))*(H-T-B);
+  const path=(a,o=0)=>a.map((y,i)=>y==null?null:`${X(i+o).toFixed(1)},${Y(y).toFixed(1)}`).filter(Boolean).map((p,i)=>(i?"L":"M")+p).join("");
+  let s=[0,1,2,3].map(j=>{const t=lo+(hi-lo)*(j+0.5)/4;return `<line x1="${L}" x2="${W-Rm}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${W-Rm+6}" y="${Y(t)+4}">${t.toFixed(0)}</text>`}).join("");
+  s+=`<path d="${path(d)}L${X(119)},${H-B}L${X(0)},${H-B}Z" fill="var(--cob)" opacity=".12"/><path d="${path(d)}" fill="none" stroke="var(--cob)" stroke-width="2.4"/>`;
+  if(ov.SMA)s+=`<path d="${path(sma)}" fill="none" stroke="var(--amb)" stroke-width="2"/>`;
+  if(ov.EMA)s+=`<path d="${path(ema)}" fill="none" stroke="var(--ink)" stroke-width="1.5" opacity=".7"/>`;
+  if(ov.Forecast)s+=`<path d="${path(fc,119)}" fill="none" stroke="var(--tan)" stroke-width="2.4" stroke-dasharray="6 5"/><circle cx="${X(129)}" cy="${Y(fc[10])}" r="4.5" fill="var(--tan)"/>`;
+  s+=`<text x="${L}" y="${H-6}">120 days ago</text><text x="${X(119)}" y="${H-6}" text-anchor="end">today</text>`;
+  sSvg.innerHTML=s;
+}
+const sRO=new ResizeObserver(drawStock);sRO.observe(sSvg);
+
+const QZ=[["Where am I studying?",["PSG College of Technology","IIT Madras","Anna University"],0],["Which model scores about 94% in my credit risk project?",["Linear regression","Random Forest","SVM"],1],["What does VisionCart use for fast similarity search?",["Redis","Elasticsearch","FAISS"],2]];let qs={};
+function quiz(){
+  $("qB").innerHTML=QZ.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="seg">${q[1].map((o,j)=>{const a=qs[i];const c=a==null?"":j===q[2]?"right":j===a?"wrong":"";return `<button data-q="${i}" data-o="${j}" class="${c}" ${a!=null?"disabled":""}>${o}</button>`}).join("")}</div></div>`).join("");
+  $("qS").textContent=Object.entries(qs).filter(([i,a])=>QZ[i][2]===a).length+"/3";
+}
+$("qB").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;qs[b.dataset.q]=+b.dataset.o;quiz()};
+$("qR").onclick=()=>{qs={};quiz()};
+
+/* ===== CONSOLE ===== */
+const pal=$("pal"),out=$("tOut"),tin=$("tIn");let tc=0;const hist=[];let hi=0;
+const openPal=on=>{pal.classList.toggle("on",on);if(on){setTimeout(()=>tin.focus(),30);unlock("console")}};
+$("palBtn").onclick=()=>openPal(true);$("palX").onclick=()=>openPal(false);
+pal.addEventListener("click",e=>{if(e.target===pal)openPal(false)});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){openPal(false);setDrawer(false)}
+  else if((e.key==="/"||(e.key==="k"&&(e.ctrlKey||e.metaKey)))&&!pal.classList.contains("on")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!document.body.classList.contains("rec")){e.preventDefault();openPal(true)}
+});
+const print=h=>{out.insertAdjacentHTML("beforeend",h+"\n");out.scrollTop=out.scrollHeight};
+const CM={
+ help:()=>`<span class="y">commands</span>\n  <span class="k">about</span>      who I am\n  <span class="k">experience</span> where I have worked
+  <span class="k">projects</span>   list the work\n  <span class="k">open</span> <span class="d">n</span>     details on project n\n  <span class="k">run</span> <span class="d">n</span>      open project n in the lab\n  <span class="k">kmeans</span>     cluster the name up top\n  <span class="k">scatter</span>    scatter the name\n  <span class="k">contact</span>    reach me\n  <span class="k">clear</span>      wipe`,
+ about:()=>`Adarsh Srinivasan\nIntegrated M.Sc. Data Science, PSG College of Technology, Coimbatore\nCGPA 7.20 · graduating May 2028`,
+ experience:()=>`<span class="y">SAVOmart</span>      SDE Intern, Jun–Nov 2026\n<span class="y">AceCreativess</span> Summer Intern, web development, Jun 2025`,
+ projects:()=>P.map((p,i)=>`  <span class="k">${i+1}</span>  ${esc(p.n)}${p.demo?' <span class="g">live</span>':""}`).join("\n"),
+ contact:()=>`email     adarsh131005@gmail.com\ngithub    github.com/AdarshSrinivasan1310\nlinkedin  linkedin.com/in/adarsh-srinivasan-b69a23295`,
+ hire:()=>`permission denied <span class="d">(real admins use sudo)</span>`,
+ whoami:()=>`a curious visitor`
+};
+function run(raw){
+  const c=raw.trim();if(!c)return;print(`<span class="ps">~$</span> ${esc(c)}`);hist.push(c);hi=hist.length;
+  const lc=c.toLowerCase(),[cmd,arg]=lc.split(/\s+/);
+  if(cmd==="clear")out.innerHTML="";
+  else if(lc==="sudo hire adarsh")print(`<span class="g">access granted.</span> drafting offer letter… kidding.\nreal next step: adarsh131005@gmail.com`);
+  else if(cmd==="kmeans"||cmd==="scatter"){openPal(false);$("top").scrollIntoView();$(cmd==="kmeans"?"bKm":"bScatter").click()}
+  else if(cmd==="open"||cmd==="run"){const p=P[+arg-1];if(!p)print(`usage: ${cmd} 1-${P.length}`);else if(cmd==="open")print(`<span class="y">${esc(p.n)}</span>\n${esc(p.d)}\nstack  ${esc(p.t.join(", "))}\ncode   github.com/AdarshSrinivasan1310/${esc(p.g)}`);else if(p.demo){openPal(false);showTab(p.demo);$("lab").scrollIntoView()}else print(`no live demo for that one. try: open ${arg}`)}
+  else if(CM[cmd])print(CM[cmd]());
+  else print(`not found: ${esc(cmd)}. type <span class="k">help</span>`);
+  tc++;
+}
+tin.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){run(tin.value);tin.value=""}
+  else if(e.key==="ArrowUp"){if(hi>0)tin.value=hist[--hi];e.preventDefault()}
+  else if(e.key==="ArrowDown"){if(hi<hist.length){hi++;tin.value=hist[hi]||""}e.preventDefault()}
+  else if(e.key==="Tab"&&tin.value){const m=Object.keys(CM).concat(["open","run","kmeans","scatter","clear"]).find(k=>k.startsWith(tin.value));if(m){tin.value=m;e.preventDefault()}}
+});
+$("tChips").innerHTML=["help","experience","projects","open 1","run 2","kmeans","contact"].map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join("");
+$("tChips").onclick=e=>{const b=e.target.closest(".chip");if(b)run(b.dataset.c)};
+print(`<span class="g">welcome.</span> this site also runs from a console. type <span class="k">help</span>.`);
+
+$("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("adarsh131005@gmail.com");b.textContent="Copied"}catch(err){b.textContent="Select it"}setTimeout(()=>b.textContent="Copy",2000)};
+
+credit(0);match(0);quiz();renderIdeas();showTab("credit");
+}
+</script>
+</body>
+</html>
