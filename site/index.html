@@ -17,7 +17,7 @@
    IDEA a live scatter plot: the visitor is handed the dataset and the tools
    PICTURE the name built from ~2,000 data points that scatter, re-form and get clustered by k-means; each project gets its own generated plate
    COLOUR cobalt #2230e6 fields, white points, tangerine #ff6a3d as the one sharp accent; paper white / ink below
-   TYPE Archivo expanded 800 for display, Inter for text, JetBrains Mono for the console
+   TYPE Archivo expanded 800 for display, Inter for text, JetBrains Mono for small captions
    LAYOUT full-bleed cobalt field with the name as the picture, controls in its lower band; phone keeps the field at 78svh */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f14);--ink:light-dark(#111218,#eceef6);--mute:light-dark(#565a66,#a2a7b8);--rule:light-dark(#e2e4ea,#262938);--soft:light-dark(#f3f4f8,#161823);--card:light-dark(#ffffff,#151724);--cob:#2230e6;--cobd:light-dark(#2230e6,#1a24b8);--tan:#ff6a3d;--ok:light-dark(#0f7a4c,#45d18c);--amb:light-dark(#a66900,#f2b544)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -43,7 +43,6 @@ nav .links{display:flex;gap:18px}
 nav .links a{text-decoration:none;opacity:.8;font-weight:500}
 nav .links a:hover{opacity:1}
 .pill{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
-.pill kbd{font:12px "JetBrains Mono",monospace;opacity:.7}
 
 .hero{position:relative;background:var(--cob);color:#fff;height:max(560px,min(100svh,900px));overflow:hidden}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
@@ -141,19 +140,6 @@ svg text{font:12.5px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke
 .cb:hover{background:#fff;color:var(--cob)}
 footer{background:var(--cob);color:#cfd3ff;font-size:14px;padding:18px 0 26px;border-top:1px solid #ffffff33}
 
-.pal{position:fixed;inset:0;z-index:60;background:#0b0d2acc;display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px;backdrop-filter:blur(4px)}
-.pal.on{display:flex}
-.term{width:min(760px,100%);background:#0f1124;color:#dfe3ff;border-radius:18px;border:1px solid #2a2f5e;box-shadow:0 30px 80px #0008;font:14.5px/1.6 "JetBrains Mono",monospace;overflow:hidden}
-.term .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#161a3a;color:#9aa2ff;font-size:13px}
-.term .bar button{background:none;border:0;color:#9aa2ff;cursor:pointer;min-height:32px;font:inherit}
-.term .out{height:min(46vh,380px);overflow-y:auto;padding:14px 18px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
-.term .line{display:flex;gap:10px;align-items:center;padding:4px 18px 10px}
-.term .ps{color:#7f8bff;flex:none}
-.term input{flex:1;background:none;border:0;outline:none;color:#fff;font:16px "JetBrains Mono",monospace;min-height:34px}
-.term .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 16px}
-.chip{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #333a74;background:#161a3a;color:#cfd3ff;cursor:pointer;font:13px "JetBrains Mono",monospace}
-.k{color:#7f8bff}.y{color:#ffb38f}.g{color:#7fe0a8}.d{color:#7d83b0}
-
 .ideas{position:fixed;right:16px;bottom:16px;z-index:40}
 .ideas .pill{background:var(--tan);border-color:var(--tan);color:#fff;min-height:46px;padding:0 18px;box-shadow:0 8px 24px #0003}
 .drawer{position:fixed;right:16px;bottom:74px;z-index:41;width:min(390px,calc(100vw - 32px));max-height:72vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:18px;padding:20px;box-shadow:0 20px 50px #0004;display:none}
@@ -188,8 +174,8 @@ footer{background:var(--cob);color:#cfd3ff;font-size:14px;padding:18px 0 26px;bo
 .replica{font-size:14px;color:var(--mute);margin:-12px 0 20px;padding-left:12px;border-left:3px solid var(--tan)}
 .note a{color:var(--ink);font-weight:600}
 @media(max-width:900px){.intro .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.about .wrap{grid-template-columns:minmax(0,1fr)}.panel.on{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.hero .low .wrap{grid-template-columns:minmax(0,1fr)}.hero .tools{justify-self:start;text-align:left}.hero .tools .row{justify-content:flex-start}nav .links{display:none}.hero{height:max(600px,86svh)}}
-@media(max-width:420px){.shap{grid-template-columns:7.6em minmax(0,1fr) 3.2em}.pill kbd{display:none}}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.hero .low .wrap{grid-template-columns:minmax(0,1fr)}.hero .tools{justify-self:start;text-align:left}.hero .tools .row{justify-content:flex-start}nav .links{gap:10px;font-size:13.5px}.hero{height:max(600px,86svh)}}
+@media(max-width:420px){.shap{grid-template-columns:7.6em minmax(0,1fr) 3.2em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -197,7 +183,6 @@ footer{background:var(--cob);color:#cfd3ff;font-size:14px;padding:18px 0 26px;bo
 <nav id="nav"><div class="wrap">
   <a class="me" href="#top">AS</a>
   <div class="links"><a href="#experience">Experience</a><a href="#work">Work</a><a href="#lab" class="play">Lab</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-  <button class="pill play" id="palBtn">Console <kbd>/</kbd></button>
 </div></nav>
 
 <header class="hero" id="top">
@@ -336,16 +321,7 @@ footer{background:var(--cob);color:#cfd3ff;font-size:14px;padding:18px 0 26px;bo
 </div></section>
 <footer><div class="wrap">© 2026 Adarsh Srinivasan</div></footer>
 
-<div class="pal" id="pal" role="dialog" aria-label="Console">
-  <div class="term">
-    <div class="bar"><span>adarsh@portfolio ~ console</span><button id="palX">esc ✕</button></div>
-    <div class="out" id="tOut" aria-live="polite"></div>
-    <div class="line"><span class="ps">~$</span><input id="tIn" autocomplete="off" spellcheck="false" aria-label="Command" placeholder="type help"></div>
-    <div class="chips" id="tChips"></div>
-  </div>
-</div>
-
-<div class="ideas"><button class="pill" id="ideasBtn" aria-expanded="false">Things to try <span id="ideasN">0/7</span></button></div>
+<div class="ideas"><button class="pill" id="ideasBtn" aria-expanded="false">Things to try <span id="ideasN">0/6</span></button></div>
 <div class="drawer" id="drawer" role="dialog" aria-label="Things to try">
   <h3>Things to try on this page</h3>
   <p class="note" style="margin-top:6px">A tick means you've found it.</p>
@@ -367,10 +343,9 @@ const IDEAS=[
  ["skill","Skill filter","Pick a skill, the matching work stays lit.","#work"],
  ["credit","Credit scorer","Approve or decline, with reasons.","#lab","credit"],
  ["match","Match predictor","Two teams, one forecast.","#lab","match"],
- ["stock","StoxPulse chart","Overlays and a regression forecast.","#lab","stock"],
- ["console","Console","Press / anywhere. Try sudo hire adarsh.","#top"]
+ ["stock","StoxPulse chart","Overlays and a regression forecast.","#lab","stock"]
 ];
-let got={};try{got=JSON.parse(localStorage.getItem("as-got")||"{}");delete got.rec}catch(e){}
+let got={};try{got=JSON.parse(localStorage.getItem("as-got")||"{}");delete got.rec;delete got.console}catch(e){}
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
 function renderIdeas(){
   const n=Object.keys(got).length;$("ideasN").textContent=n+"/"+IDEAS.length;
@@ -545,47 +520,7 @@ function drawStock(){
 }
 const sRO=new ResizeObserver(drawStock);sRO.observe(sSvg);
 
-/* ===== CONSOLE ===== */
-const pal=$("pal"),out=$("tOut"),tin=$("tIn");let tc=0;const hist=[];let hi=0;
-const openPal=on=>{pal.classList.toggle("on",on);if(on){setTimeout(()=>tin.focus(),30);unlock("console")}};
-$("palBtn").onclick=()=>openPal(true);$("palX").onclick=()=>openPal(false);
-pal.addEventListener("click",e=>{if(e.target===pal)openPal(false)});
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){openPal(false);setDrawer(false)}
-  else if((e.key==="/"||(e.key==="k"&&(e.ctrlKey||e.metaKey)))&&!pal.classList.contains("on")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openPal(true)}
-});
-const print=h=>{out.insertAdjacentHTML("beforeend",h+"\n");out.scrollTop=out.scrollHeight};
-const CM={
- help:()=>`<span class="y">commands</span>\n  <span class="k">about</span>      who I am\n  <span class="k">experience</span> where I have worked
-  <span class="k">projects</span>   list the work\n  <span class="k">open</span> <span class="d">n</span>     details on project n\n  <span class="k">run</span> <span class="d">n</span>      open project n in the lab\n  <span class="k">kmeans</span>     cluster the name up top\n  <span class="k">scatter</span>    scatter the name\n  <span class="k">contact</span>    reach me\n  <span class="k">clear</span>      wipe`,
- about:()=>`Adarsh Srinivasan\nIntegrated M.Sc. Data Science, PSG College of Technology, Coimbatore\nCGPA 7.20 · graduating May 2028`,
- experience:()=>`<span class="y">SAVOmart</span>      SDE Intern, Jun–Nov 2026\n<span class="y">AceCreativess</span> Summer Intern, web development, Jun 2025`,
- projects:()=>P.map((p,i)=>`  <span class="k">${i+1}</span>  ${esc(p.n)}${p.demo?' <span class="g">live</span>':""}`).join("\n"),
- contact:()=>`email     adarsh131005@gmail.com\ngithub    github.com/AdarshSrinivasan1310\nlinkedin  linkedin.com/in/adarsh-srinivasan-b69a23295`,
- hire:()=>`permission denied <span class="d">(real admins use sudo)</span>`,
- whoami:()=>`a curious visitor`
-};
-function run(raw){
-  const c=raw.trim();if(!c)return;print(`<span class="ps">~$</span> ${esc(c)}`);hist.push(c);hi=hist.length;
-  const lc=c.toLowerCase(),[cmd,arg]=lc.split(/\s+/);
-  if(cmd==="clear")out.innerHTML="";
-  else if(lc==="sudo hire adarsh")print(`<span class="g">access granted.</span> drafting offer letter… kidding.\nreal next step: adarsh131005@gmail.com`);
-  else if(cmd==="kmeans"||cmd==="scatter"){openPal(false);$("top").scrollIntoView();$(cmd==="kmeans"?"bKm":"bScatter").click()}
-  else if(cmd==="open"||cmd==="run"){const p=P[+arg-1];if(!p)print(`usage: ${cmd} 1-${P.length}`);else if(cmd==="open")print(`<span class="y">${esc(p.n)}</span>${p.team?" (team project)":""}\n${esc(p.d)}\nstack  ${esc(p.t.join(", "))}\ncode   github.com/AdarshSrinivasan1310/${esc(p.g)}`);else if(p.demo){openPal(false);showTab(p.demo);$("lab").scrollIntoView()}else print(`no live demo for that one. try: open ${arg}`)}
-  else if(CM[cmd])print(CM[cmd]());
-  else print(`not found: ${esc(cmd)}. type <span class="k">help</span>`);
-  tc++;
-}
-tin.addEventListener("keydown",e=>{
-  if(e.key==="Enter"){run(tin.value);tin.value=""}
-  else if(e.key==="ArrowUp"){if(hi>0)tin.value=hist[--hi];e.preventDefault()}
-  else if(e.key==="ArrowDown"){if(hi<hist.length){hi++;tin.value=hist[hi]||""}e.preventDefault()}
-  else if(e.key==="Tab"&&tin.value){const m=Object.keys(CM).concat(["open","run","kmeans","scatter","clear"]).find(k=>k.startsWith(tin.value));if(m){tin.value=m;e.preventDefault()}}
-});
-$("tChips").innerHTML=["help","experience","projects","open 1","run 2","kmeans","contact"].map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join("");
-$("tChips").onclick=e=>{const b=e.target.closest(".chip");if(b)run(b.dataset.c)};
-print(`<span class="g">welcome.</span> this site also runs from a console. type <span class="k">help</span>.`);
-
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false)});
 $("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("adarsh131005@gmail.com");b.textContent="Copied"}catch(err){b.textContent="Select it"}setTimeout(()=>b.textContent="Copy",2000)};
 
 credit(0);match(0);renderIdeas();showTab("credit");
