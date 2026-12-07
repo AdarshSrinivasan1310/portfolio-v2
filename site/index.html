@@ -249,7 +249,7 @@ footer{background:var(--cob);color:#cfd3ff;font-size:14px;padding:18px 0 26px;bo
 </div></section>
 
 <section class="band lab play" id="lab"><div class="wrap">
-  <div class="head"><h2>Run them yourself</h2><p>Small in-browser versions of four projects. Move an input and the result redraws.</p></div>
+  <div class="head"><h2>Run them yourself</h2><p>Small in-browser versions of three projects. Move an input and the result redraws.</p></div>
   <p class="replica">These are close replicas built to run in your browser, not the original code. To explore the actual working project, use its repo on GitHub.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
 
@@ -296,16 +296,6 @@ footer{background:var(--cob);color:#cfd3ff;font-size:14px;padding:18px 0 26px;bo
       <p class="note">Simulated prices, not market data. The dashboard itself pulls quotes from yFinance. <a href="https://github.com/AdarshSrinivasan1310/StoxPulse">Actual project on GitHub</a></p>
     </div>
     <div class="fig"><svg id="sSvg" role="img" aria-label="Simulated price chart with overlays"></svg></div>
-  </div>
-
-  <div class="panel" id="p-quiz" role="tabpanel">
-    <div class="ctl">
-      <h3>AI Quiz, about me</h3>
-      <p class="note" style="margin-top:8px">The real app writes its questions with an LLM. These three are about this page. <a href="https://github.com/AdarshSrinivasan1310/ai-quiz-app">Actual project on GitHub</a></p>
-      <div class="res" id="qS" style="margin-top:24px">0/3</div>
-      <button class="btn" id="qR" style="margin-top:16px">Start again</button>
-    </div>
-    <div id="qB"></div>
   </div>
 </div></section>
 
@@ -470,7 +460,7 @@ const P=[
  {n:"Football Match Prediction",d:"Streamlit app forecasting match outcomes from historical data, seasonal trends and player metrics with regression.",t:["Python","Streamlit","Regression"],g:"Football_app",demo:"match",art:"pitch"},
  {n:"SpectrumSqueeze",d:"Image compression with a pretrained CNN wavelet-like transform (iWave): learned transform, quantisation, encoding and reconstruction, measured by PSNR and compression ratio on benchmark images.",t:["Python","Deep learning"],g:"SpectrumSqueeze",art:"quad"},
  {n:"VisionIdentity",d:"Real-time face tracking in Flask: YOLOv8 finds faces, InsightFace ArcFace turns them into 512-d embeddings matched by cosine similarity to re-identify visitors, with SQLAlchemy storage and ONNX-quantised age and gender estimates.",t:["Python","Flask","Computer vision","Deep learning"],g:"VisionIdentity",art:"face"},
- {n:"AI Quiz Application",d:"Production-ready quiz app that writes its questions with an LLM. Next.js and TypeScript.",t:["Next.js","TypeScript","LLMs"],g:"ai-quiz-app",demo:"quiz",art:"cards"},
+ {n:"AI Quiz Application",d:"Production-ready quiz app that writes its questions with an LLM. Next.js and TypeScript.",t:["Next.js","TypeScript","LLMs"],g:"ai-quiz-app",art:"cards"},
  {n:"Finance Dashboard API",d:"Backend for a finance dashboard, built as an assessment project. FastAPI and SQLAlchemy with JWT login, bcrypt, and Admin, Analyst and Viewer roles. Records can be searched, filtered and soft-deleted, and totals are computed in the database.",t:["Python","FastAPI","SQLAlchemy"],g:"zorvyn-finance-backend",art:"ledger",feat:1}
 ];
 const W2="#ffffff",T2="#ff6a3d",F2="#ffffff55";
@@ -496,7 +486,7 @@ $("skills").onclick=e=>{const b=e.target.closest(".sk");if(!b)return;skOn=b.data
 $("grid").onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;showTab(b.dataset.d);$("lab").scrollIntoView()};
 
 /* ===== LAB ===== */
-const TABS=[["credit","Credit risk"],["match","Match predictor"],["stock","StoxPulse"],["quiz","Quiz"]];
+const TABS=[["credit","Credit risk"],["match","Match predictor"],["stock","StoxPulse"]];
 $("tabs").innerHTML=TABS.map(([k,n])=>`<button class="tab" role="tab" id="t-${k}" data-k="${k}">${n}</button>`).join("");
 function showTab(k){TABS.forEach(([x])=>{$("t-"+x).setAttribute("aria-selected",x===k);$("p-"+x).classList.toggle("on",x===k)});if(k==="stock")drawStock()}
 $("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)showTab(b.dataset.k)};
@@ -555,14 +545,6 @@ function drawStock(){
 }
 const sRO=new ResizeObserver(drawStock);sRO.observe(sSvg);
 
-const QZ=[["Where am I studying?",["PSG College of Technology","IIT Madras","Anna University"],0],["Which model scores about 94% in our credit risk project?",["Linear regression","Random Forest","SVM"],1],["What does VisionCart use for fast similarity search?",["Redis","Elasticsearch","FAISS"],2]];let qs={};
-function quiz(){
-  $("qB").innerHTML=QZ.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="seg">${q[1].map((o,j)=>{const a=qs[i];const c=a==null?"":j===q[2]?"right":j===a?"wrong":"";return `<button data-q="${i}" data-o="${j}" class="${c}" ${a!=null?"disabled":""}>${o}</button>`}).join("")}</div></div>`).join("");
-  $("qS").textContent=Object.entries(qs).filter(([i,a])=>QZ[i][2]===a).length+"/3";
-}
-$("qB").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;qs[b.dataset.q]=+b.dataset.o;quiz()};
-$("qR").onclick=()=>{qs={};quiz()};
-
 /* ===== CONSOLE ===== */
 const pal=$("pal"),out=$("tOut"),tin=$("tIn");let tc=0;const hist=[];let hi=0;
 const openPal=on=>{pal.classList.toggle("on",on);if(on){setTimeout(()=>tin.focus(),30);unlock("console")}};
@@ -606,7 +588,7 @@ print(`<span class="g">welcome.</span> this site also runs from a console. type 
 
 $("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("adarsh131005@gmail.com");b.textContent="Copied"}catch(err){b.textContent="Select it"}setTimeout(()=>b.textContent="Copy",2000)};
 
-credit(0);match(0);quiz();renderIdeas();showTab("credit");
+credit(0);match(0);renderIdeas();showTab("credit");
 }
 </script>
 </body>
