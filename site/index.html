@@ -44,11 +44,6 @@ nav .links a{text-decoration:none;opacity:.8;font-weight:500}
 nav .links a:hover{opacity:1}
 .pill{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .pill kbd{font:12px "JetBrains Mono",monospace;opacity:.7}
-.sw{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
-.sw input{appearance:none;margin:0;width:38px;height:22px;border-radius:11px;border:1.5px solid currentColor;position:relative;cursor:pointer}
-.sw input::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:currentColor;transition:left .2s}
-.sw input:checked{background:var(--tan);border-color:var(--tan)}
-.sw input:checked::after{left:18px;background:#fff}
 
 .hero{position:relative;background:var(--cob);color:#fff;height:max(560px,min(100svh,900px));overflow:hidden}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
@@ -189,9 +184,9 @@ footer{background:var(--cob);color:#cfd3ff;font-size:14px;padding:18px 0 26px;bo
 @media(max-width:900px){.acts2{grid-template-columns:repeat(2,minmax(0,1fr))}.pc.feat{grid-template-columns:minmax(0,1fr)}.pc.feat .tx{padding-top:4px}}
 @media(max-width:720px){.xp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.acts2{grid-template-columns:minmax(0,1fr)}}
+.team{justify-self:start;font-size:13px;font-weight:600;border:1px solid var(--tan);border-radius:12px;padding:1px 10px}
 .replica{font-size:14px;color:var(--mute);margin:-12px 0 20px;padding-left:12px;border-left:3px solid var(--tan)}
 .note a{color:var(--ink);font-weight:600}
-body.rec .play{display:none!important}
 @media(max-width:900px){.intro .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.about .wrap{grid-template-columns:minmax(0,1fr)}.panel.on{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.hero .low .wrap{grid-template-columns:minmax(0,1fr)}.hero .tools{justify-self:start;text-align:left}.hero .tools .row{justify-content:flex-start}nav .links{display:none}.hero{height:max(600px,86svh)}}
 @media(max-width:420px){.shap{grid-template-columns:7.6em minmax(0,1fr) 3.2em}.pill kbd{display:none}}
@@ -203,7 +198,6 @@ body.rec .play{display:none!important}
   <a class="me" href="#top">AS</a>
   <div class="links"><a href="#experience">Experience</a><a href="#work">Work</a><a href="#lab" class="play">Lab</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   <button class="pill play" id="palBtn">Console <kbd>/</kbd></button>
-  <label class="sw"><input type="checkbox" id="rec"> Recruiter mode</label>
 </div></nav>
 
 <header class="hero" id="top">
@@ -228,7 +222,7 @@ body.rec .play{display:none!important}
     <div><dt>At</dt><dd>PSG Tech, Coimbatore</dd></div>
     <div><dt>CGPA</dt><dd>7.20 / 10, graduating May 2028</dd></div>
     <div><dt>Latest role</dt><dd>SDE Intern, SAVOmart</dd></div>
-    <div><dt>Projects</dt><dd>9 on GitHub</dd></div>
+    <div><dt>Projects</dt><dd>20 on GitHub</dd></div>
   </dl>
 </div></section>
 
@@ -299,7 +293,7 @@ body.rec .play{display:none!important}
       <label>Series</label><div class="seg" id="sSer"></div>
       <label>Overlays</label><div class="seg" id="sOv"></div>
       <p style="margin-top:18px">10-day regression forecast: <b id="sFc"></b></p>
-      <p class="note">Simulated prices, not market data. The dashboard itself pulls quotes from yFinance. <a href="https://github.com/AdarshSrinivasan1310/Realtime-Stock-Analysis">Actual project on GitHub</a></p>
+      <p class="note">Simulated prices, not market data. The dashboard itself pulls quotes from yFinance. <a href="https://github.com/AdarshSrinivasan1310/StoxPulse">Actual project on GitHub</a></p>
     </div>
     <div class="fig"><svg id="sSvg" role="img" aria-label="Simulated price chart with overlays"></svg></div>
   </div>
@@ -361,7 +355,7 @@ body.rec .play{display:none!important}
   </div>
 </div>
 
-<div class="ideas"><button class="pill" id="ideasBtn" aria-expanded="false">Things to try <span id="ideasN">0/8</span></button></div>
+<div class="ideas"><button class="pill" id="ideasBtn" aria-expanded="false">Things to try <span id="ideasN">0/7</span></button></div>
 <div class="drawer" id="drawer" role="dialog" aria-label="Things to try">
   <h3>Things to try on this page</h3>
   <p class="note" style="margin-top:6px">A tick means you've found it.</p>
@@ -384,10 +378,9 @@ const IDEAS=[
  ["credit","Credit scorer","Approve or decline, with reasons.","#lab","credit"],
  ["match","Match predictor","Two teams, one forecast.","#lab","match"],
  ["stock","StoxPulse chart","Overlays and a regression forecast.","#lab","stock"],
- ["console","Console","Press / anywhere. Try sudo hire adarsh.","#top"],
- ["rec","Recruiter mode","One switch for the five-second read.","#top"]
+ ["console","Console","Press / anywhere. Try sudo hire adarsh.","#top"]
 ];
-let got={};try{got=JSON.parse(localStorage.getItem("as-got")||"{}")}catch(e){}
+let got={};try{got=JSON.parse(localStorage.getItem("as-got")||"{}");delete got.rec}catch(e){}
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
 function renderIdeas(){
   const n=Object.keys(got).length;$("ideasN").textContent=n+"/"+IDEAS.length;
@@ -398,7 +391,6 @@ const drawer=$("drawer");
 const setDrawer=on=>{drawer.classList.toggle("on",on);$("ideasBtn").setAttribute("aria-expanded",on)};
 $("ideasBtn").onclick=()=>setDrawer(!drawer.classList.contains("on"));
 $("ideaList").onclick=e=>{const a=e.target.closest("a");if(!a)return;if(a.dataset.tab)showTab(a.dataset.tab);setDrawer(false)};
-$("rec").onchange=e=>{document.body.classList.toggle("rec",e.target.checked);if(e.target.checked)unlock("rec")};
 
 /* nav turns solid past the hero */
 const nav=$("nav");const navIO=new IntersectionObserver(([en])=>nav.classList.toggle("solid",!en.isIntersecting),{rootMargin:"-62px 0px 0px 0px"});navIO.observe($("top"));
@@ -470,15 +462,16 @@ build();requestAnimationFrame(tick);
 
 /* ===== PROJECTS with generated plates ===== */
 const P=[
- {n:"PixelForge",d:"Full-stack AI image generator: type a prompt, get a picture through the ClipDrop API. React and Node.js/Express, JWT auth with bcrypt, and a MongoDB credit ledger that reconciles balances in real time, animated with Framer Motion.",t:["React","Node.js","MongoDB","Generative AI"],g:"PixelForge",art:"pixel",feat:1},
- {n:"Credit Risk Assessment",d:"End-to-end credit scoring with a Random Forest (~94% accuracy), 28 engineered financial features, SHAP explanations, real-time loan decisions and NPA analytics.",t:["Python","Scikit-learn","Pandas","SHAP"],g:"credit-risk",demo:"credit",art:"tree"},
- {n:"StoxPulse",d:"Real-time stock dashboard on yFinance with linear-regression forecasts and Plotly charts carrying SMA and EMA overlays.",t:["Python","Streamlit","Plotly","Regression"],g:"Realtime-Stock-Analysis",demo:"stock",art:"candles"},
- {n:"SentinelFlow",d:"Malicious network traffic detection: flow aggregation, statistical and time-window features, scaling, PCA and SMOTE. Random Forest, XGBoost and SVM compared on precision, recall, F1 and cross-validation.",t:["Python","Scikit-learn","XGBoost"],g:"SentinelFlow",art:"net"},
- {n:"VisionCart",d:"Hybrid fashion recommender joining ResNet50 visual embeddings with collaborative signals, searched fast with FAISS.",t:["Python","Deep learning","FAISS"],g:"VisionCart",art:"tiles"},
+ {n:"PixelForge",d:"Full-stack AI image generator: type a prompt, get a picture through the ClipDrop API. React and Node.js/Express, JWT auth with bcrypt, and a MongoDB credit ledger that reconciles balances in real time, animated with Framer Motion.",t:["React","Node.js","MongoDB","Generative AI"],g:"pixelforge",art:"pixel",feat:1},
+ {n:"Credit Risk Assessment",d:"End-to-end credit scoring with a Random Forest (~94% accuracy), 28 engineered financial features, SHAP explanations, real-time loan decisions and NPA analytics.",t:["Python","Scikit-learn","Pandas","SHAP"],g:"credit-risk",team:1,demo:"credit",art:"tree"},
+ {n:"StoxPulse",d:"Real-time stock dashboard on yFinance with linear-regression forecasts and Plotly charts carrying SMA and EMA overlays.",t:["Python","Streamlit","Plotly","Regression"],g:"StoxPulse",team:1,demo:"stock",art:"candles"},
+ {n:"SentinelFlow",d:"Malicious network traffic detection: flow aggregation, statistical and time-window features, scaling, PCA and SMOTE. Random Forest, XGBoost and SVM compared on precision, recall, F1 and cross-validation.",t:["Python","Scikit-learn","XGBoost"],g:"SentinelFlow",team:1,art:"net"},
+ {n:"VisionCart",d:"Hybrid fashion recommender joining ResNet50 visual embeddings with collaborative signals, searched fast with FAISS.",t:["Python","Deep learning","FAISS"],g:"VisionCart",team:1,art:"tiles"},
  {n:"Football Match Prediction",d:"Streamlit app forecasting match outcomes from historical data, seasonal trends and player metrics with regression.",t:["Python","Streamlit","Regression"],g:"Football_app",demo:"match",art:"pitch"},
  {n:"SpectrumSqueeze",d:"Image compression with a pretrained CNN wavelet-like transform (iWave): learned transform, quantisation, encoding and reconstruction, measured by PSNR and compression ratio on benchmark images.",t:["Python","Deep learning"],g:"SpectrumSqueeze",art:"quad"},
  {n:"VisionIdentity",d:"Real-time face tracking in Flask: YOLOv8 finds faces, InsightFace ArcFace turns them into 512-d embeddings matched by cosine similarity to re-identify visitors, with SQLAlchemy storage and ONNX-quantised age and gender estimates.",t:["Python","Flask","Computer vision","Deep learning"],g:"VisionIdentity",art:"face"},
- {n:"AI Quiz Application",d:"Production-ready quiz app that writes its questions with an LLM. Next.js and TypeScript.",t:["Next.js","TypeScript","LLMs"],g:"ai-quiz-app",demo:"quiz",art:"cards"}
+ {n:"AI Quiz Application",d:"Production-ready quiz app that writes its questions with an LLM. Next.js and TypeScript.",t:["Next.js","TypeScript","LLMs"],g:"ai-quiz-app",demo:"quiz",art:"cards"},
+ {n:"Finance Dashboard API",d:"Backend for a finance dashboard, built as an assessment project. FastAPI and SQLAlchemy with JWT login, bcrypt, and Admin, Analyst and Viewer roles. Records can be searched, filtered and soft-deleted, and totals are computed in the database.",t:["Python","FastAPI","SQLAlchemy"],g:"zorvyn-finance-backend",art:"ledger",feat:1}
 ];
 const W2="#ffffff",T2="#ff6a3d",F2="#ffffff55";
 const ART={
@@ -490,13 +483,14 @@ const ART={
  quad(g,w,h,R){const rec=(x,y,s,d)=>{if(d>0&&(d>=5||R()<0.32+d*0.08)){g.fillStyle=R()<0.12?T2:`rgba(255,255,255,${0.15+R()*0.6})`;g.fillRect(x+1.5,y+1.5,s-3,s-3);return}const q=s/2;rec(x,y,q,d+1);rec(x+q,y,q,d+1);rec(x,y+q,q,d+1);rec(x+q,y+q,q,d+1)};const s=Math.min(h*0.82,w*0.42);rec(w/2-s-6,(h-s)/2,s,0);rec(w/2+6,(h-s)/2,s,0)},
  face(g,w,h,R){const cx=w/2,cy=h/2,rx=h*0.3,ry=h*0.4;const ps=[];for(let i=0;i<34;i++){const a=i/34*Math.PI*2;ps.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry])}const lm=[[-.4,-.15],[-.25,-.15],[.25,-.15],[.4,-.15],[0,.1],[-.12,.18],[.12,.18],[-.3,.42],[0,.48],[.3,.42],[-.33,-.32],[.33,-.32]].map(([a,b])=>[cx+a*rx*1.6,cy+b*ry*1.4]);const all=ps.concat(lm);g.strokeStyle=F2;g.lineWidth=1;all.forEach((a,i)=>{const near=all.map((b,j)=>[Math.hypot(a[0]-b[0],a[1]-b[1]),j]).sort((x,y)=>x[0]-y[0]).slice(1,4);near.forEach(([,j])=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(all[j][0],all[j][1]);g.stroke()})});all.forEach((p,i)=>{g.fillStyle=i>=34&&i<38?T2:W2;g.beginPath();g.arc(p[0],p[1],i>=34?4.5:3,0,7);g.fill()});g.strokeStyle=T2;g.lineWidth=2;const b=h*0.1;[[cx-rx*1.5,cy-ry*1.15,1,1],[cx+rx*1.5,cy-ry*1.15,-1,1],[cx-rx*1.5,cy+ry*1.15,1,-1],[cx+rx*1.5,cy+ry*1.15,-1,-1]].forEach(([x,y,sx,sy])=>{g.beginPath();g.moveTo(x,y+b*sy);g.lineTo(x,y);g.lineTo(x+b*sx,y);g.stroke()})},
  pixel(g,w,h,R){const bh=Math.max(34,h*0.13),bx=w*0.08,by=h*0.12,bw=w*0.84;g.fillStyle="rgba(255,255,255,.16)";g.beginPath();g.roundRect?g.roundRect(bx,by,bw,bh,bh/2):g.rect(bx,by,bw,bh);g.fill();g.fillStyle=W2;g.font=`500 ${Math.min(18,bh*0.42)}px "JetBrains Mono", monospace`;g.textBaseline="middle";g.fillText("› a red car at dusk, film photo",bx+bh*0.5,by+bh/2);g.fillStyle=T2;g.beginPath();g.arc(bx+bw-bh/2,by+bh/2,bh*0.32,0,7);g.fill();const top=by+bh+h*0.07,ah=h-top-h*0.08,cols=Math.round(w/(w<500?14:18)),s=bw/cols,rows=Math.floor(ah/s);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const f=x/cols,sky=y/rows<0.55,done=R()<1.15-f;if(!done){if(R()<0.25){g.fillStyle="rgba(255,255,255,.1)";g.fillRect(bx+x*s+1,top+y*s+1,s-2,s-2)}continue}const car=y/rows>0.55&&y/rows<0.85&&f>0.2&&f<0.7&&!(y/rows>0.78&&(Math.abs(f-0.3)<0.05||Math.abs(f-0.6)<0.05));g.fillStyle=car?T2:sky?`rgba(255,${190+R()*50|0},${150+R()*60|0},${0.35+y/rows*0.6})`:`rgba(255,255,255,${0.12+R()*0.2})`;g.fillRect(bx+x*s+1,top+y*s+1,s-2,s-2)}},
+ ledger(g,w,h,R){const n=14,m=w*0.08,bw=(w-2*m)/n,mid=h*0.56;for(let i=0;i<n;i++){const x=m+i*bw,a=h*(0.1+R()*0.28),b=h*(0.05+R()*0.2);g.fillStyle=W2;g.fillRect(x+bw*0.18,mid-a-2,bw*0.64,a);g.fillStyle=T2;g.fillRect(x+bw*0.18,mid+2,bw*0.64,b)}g.fillStyle=F2;g.fillRect(m,mid-1,w-2*m,2)},
  cards(g,w,h,R){const cw=w*0.3,ch=h*0.56;[-14,-5,5].forEach((a,i)=>{g.save();g.translate(w/2+(i-1)*w*0.09,h/2+i*4);g.rotate(a*Math.PI/180);g.fillStyle=i===2?W2:`rgba(255,255,255,${0.18+i*0.15})`;g.beginPath();g.roundRect?g.roundRect(-cw/2,-ch/2,cw,ch,14):g.rect(-cw/2,-ch/2,cw,ch);g.fill();if(i===2){g.fillStyle=T2;g.font=`900 ${ch*0.55}px Archivo, sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText("?",0,ch*0.04)}g.restore()})}
 };
 function paint(c){const r=c.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);ART[c.dataset.a](g,r.width,r.height,rng(+c.dataset.i+3))}
 const artRO=new ResizeObserver(es=>es.forEach(e=>paint(e.target)));
 const SK=[...new Set(P.flatMap(p=>p.t))];let skOn=null;
 $("skills").innerHTML=`<button class="sk" data-s="" aria-pressed="true">All</button>`+SK.map(s=>`<button class="sk" data-s="${s}" aria-pressed="false">${s}</button>`).join("");
-$("grid").innerHTML=P.map((p,i)=>`<article class="pc${p.feat?" feat":""}" data-t="${p.t.join("|")}"><div class="art"><canvas data-a="${p.art}" data-i="${i}" aria-hidden="true"></canvas><span class="n">${String(i+1).padStart(2,"0")}</span></div><div class="tx"><h3>${p.n}</h3><div class="tags">${p.t.join(" · ")}</div><p>${p.d}</p><div class="acts"><a href="https://github.com/AdarshSrinivasan1310/${p.g}">GitHub</a>${p.demo?`<button class="play" data-d="${p.demo}">Run it live →</button>`:""}</div></div></article>`).join("");
+$("grid").innerHTML=P.map((p,i)=>`<article class="pc${p.feat?" feat":""}" data-t="${p.t.join("|")}"><div class="art"><canvas data-a="${p.art}" data-i="${i}" aria-hidden="true"></canvas><span class="n">${String(i+1).padStart(2,"0")}</span></div><div class="tx"><h3>${p.n}</h3>${p.team?`<div class="team">Team project</div>`:""}<div class="tags">${p.t.join(" · ")}</div><p>${p.d}</p><div class="acts"><a href="https://github.com/AdarshSrinivasan1310/${p.g}">GitHub</a>${p.demo?`<button class="play" data-d="${p.demo}">Run it live →</button>`:""}</div></div></article>`).join("");
 document.querySelectorAll(".art canvas").forEach(c=>artRO.observe(c));
 $("skills").onclick=e=>{const b=e.target.closest(".sk");if(!b)return;skOn=b.dataset.s||null;[...$("skills").children].forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".pc").forEach(c=>c.classList.toggle("dim",!!skOn&&!c.dataset.t.split("|").includes(skOn)));if(skOn)unlock("skill")};
 $("grid").onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;showTab(b.dataset.d);$("lab").scrollIntoView()};
@@ -561,7 +555,7 @@ function drawStock(){
 }
 const sRO=new ResizeObserver(drawStock);sRO.observe(sSvg);
 
-const QZ=[["Where am I studying?",["PSG College of Technology","IIT Madras","Anna University"],0],["Which model scores about 94% in my credit risk project?",["Linear regression","Random Forest","SVM"],1],["What does VisionCart use for fast similarity search?",["Redis","Elasticsearch","FAISS"],2]];let qs={};
+const QZ=[["Where am I studying?",["PSG College of Technology","IIT Madras","Anna University"],0],["Which model scores about 94% in our credit risk project?",["Linear regression","Random Forest","SVM"],1],["What does VisionCart use for fast similarity search?",["Redis","Elasticsearch","FAISS"],2]];let qs={};
 function quiz(){
   $("qB").innerHTML=QZ.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="seg">${q[1].map((o,j)=>{const a=qs[i];const c=a==null?"":j===q[2]?"right":j===a?"wrong":"";return `<button data-q="${i}" data-o="${j}" class="${c}" ${a!=null?"disabled":""}>${o}</button>`}).join("")}</div></div>`).join("");
   $("qS").textContent=Object.entries(qs).filter(([i,a])=>QZ[i][2]===a).length+"/3";
@@ -576,7 +570,7 @@ $("palBtn").onclick=()=>openPal(true);$("palX").onclick=()=>openPal(false);
 pal.addEventListener("click",e=>{if(e.target===pal)openPal(false)});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){openPal(false);setDrawer(false)}
-  else if((e.key==="/"||(e.key==="k"&&(e.ctrlKey||e.metaKey)))&&!pal.classList.contains("on")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!document.body.classList.contains("rec")){e.preventDefault();openPal(true)}
+  else if((e.key==="/"||(e.key==="k"&&(e.ctrlKey||e.metaKey)))&&!pal.classList.contains("on")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openPal(true)}
 });
 const print=h=>{out.insertAdjacentHTML("beforeend",h+"\n");out.scrollTop=out.scrollHeight};
 const CM={
@@ -595,7 +589,7 @@ function run(raw){
   if(cmd==="clear")out.innerHTML="";
   else if(lc==="sudo hire adarsh")print(`<span class="g">access granted.</span> drafting offer letter… kidding.\nreal next step: adarsh131005@gmail.com`);
   else if(cmd==="kmeans"||cmd==="scatter"){openPal(false);$("top").scrollIntoView();$(cmd==="kmeans"?"bKm":"bScatter").click()}
-  else if(cmd==="open"||cmd==="run"){const p=P[+arg-1];if(!p)print(`usage: ${cmd} 1-${P.length}`);else if(cmd==="open")print(`<span class="y">${esc(p.n)}</span>\n${esc(p.d)}\nstack  ${esc(p.t.join(", "))}\ncode   github.com/AdarshSrinivasan1310/${esc(p.g)}`);else if(p.demo){openPal(false);showTab(p.demo);$("lab").scrollIntoView()}else print(`no live demo for that one. try: open ${arg}`)}
+  else if(cmd==="open"||cmd==="run"){const p=P[+arg-1];if(!p)print(`usage: ${cmd} 1-${P.length}`);else if(cmd==="open")print(`<span class="y">${esc(p.n)}</span>${p.team?" (team project)":""}\n${esc(p.d)}\nstack  ${esc(p.t.join(", "))}\ncode   github.com/AdarshSrinivasan1310/${esc(p.g)}`);else if(p.demo){openPal(false);showTab(p.demo);$("lab").scrollIntoView()}else print(`no live demo for that one. try: open ${arg}`)}
   else if(CM[cmd])print(CM[cmd]());
   else print(`not found: ${esc(cmd)}. type <span class="k">help</span>`);
   tc++;
