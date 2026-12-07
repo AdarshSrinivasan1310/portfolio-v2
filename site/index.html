@@ -130,8 +130,8 @@ svg text{font:12.5px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke
 .about p{color:var(--mute);margin-top:10px}
 
 .contact{background:var(--cob);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:end}
-.contact h2{font-size:clamp(44px,8vw,104px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px clamp(64px,9vw,140px);align-items:center}
+.contact h2{font-size:clamp(40px,5.6vw,72px)}
 .rows{display:grid}
 .rows div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-top:1px solid #ffffff55}
 .rows div:last-child{border-bottom:1px solid #ffffff55}
@@ -492,7 +492,7 @@ const SK=[...new Set(P.flatMap(p=>p.t))];let skOn=null;
 $("skills").innerHTML=`<button class="sk" data-s="" aria-pressed="true">All</button>`+SK.map(s=>`<button class="sk" data-s="${s}" aria-pressed="false">${s}</button>`).join("");
 $("grid").innerHTML=P.map((p,i)=>`<article class="pc${p.feat?" feat":""}" data-t="${p.t.join("|")}"><div class="art"><canvas data-a="${p.art}" data-i="${i}" aria-hidden="true"></canvas><span class="n">${String(i+1).padStart(2,"0")}</span></div><div class="tx"><h3>${p.n}</h3>${p.team?`<div class="team">Team project</div>`:""}<div class="tags">${p.t.join(" · ")}</div><p>${p.d}</p><div class="acts"><a href="https://github.com/AdarshSrinivasan1310/${p.g}">GitHub</a>${p.demo?`<button class="play" data-d="${p.demo}">Run it live →</button>`:""}</div></div></article>`).join("");
 document.querySelectorAll(".art canvas").forEach(c=>artRO.observe(c));
-$("skills").onclick=e=>{const b=e.target.closest(".sk");if(!b)return;skOn=b.dataset.s||null;[...$("skills").children].forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".pc").forEach(c=>c.classList.toggle("dim",!!skOn&&!c.dataset.t.split("|").includes(skOn)));if(skOn)unlock("skill")};
+$("skills").onclick=e=>{const b=e.target.closest(".sk");if(!b)return;skOn=b.dataset.s||null;[...$("skills").children].forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".pc").forEach(c=>c.classList.toggle("dim",!!skOn&&!c.dataset.t.split("|").includes(skOn)));if(skOn){unlock("skill");const m=[...document.querySelectorAll(".pc:not(.dim)")];m[0].scrollIntoView({block:"start"});toast(m.length+(m.length===1?" project uses ":" projects use ")+skOn)}};
 $("grid").onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;showTab(b.dataset.d);$("lab").scrollIntoView()};
 
 /* ===== LAB ===== */
